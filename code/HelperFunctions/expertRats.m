@@ -1,0 +1,39 @@
+function rats = expertRats(env)
+% rats included in expert-data analyses (model comparison, simulations, ...)
+% env: "ub" (blocked), "uu" (unblocked), "sb" (structured), or "all"
+% returns a cellstr of rat names; filter with ismember(ratName, expertRats(env))
+if nargin < 1
+    env = "all";
+end
+
+blocked_rats = {'Bidoof', 'Emolga', ...
+    'Giratina', 'Ivysaur', 'Jigglypuff', 'Lugia',...
+    'Quaxly', 'Sableye', 'Torchic',...
+    'Uxie', 'Vanillish', 'Whismur',...
+    'Yamper', 'Zorua'};
+
+unblocked_rats = {'test05022023', 'Blissey', 'Chikorita', 'Darkrai',...
+    'Eevee', 'Goldeen', 'Hoppip', 'Inkay',...
+    'Jirachi', 'Kirlia', 'Mesprit', 'Nidorina',...
+    'Oddish', 'Quilava', 'Raltz'...
+    'Shinx', 'Umbreon', ...
+    'Wartortle',  ...
+    'Cresselia', 'Haxorus'};
+
+str_rats = {'HSB_F_006','HSB_F_007','HSB_F_008',...
+    'HSB_F_009', 'HSB_F_010','HSB_F_011',...
+    'HSB_F_012', 'HSB_F_013', 'HSB_F_014'};
+
+switch string(env)
+    case "ub"
+        rats = blocked_rats;
+    case "uu"
+        rats = unblocked_rats;
+    case "sb"
+        rats = str_rats;
+    case "all"
+        rats = [blocked_rats, unblocked_rats, str_rats];
+    otherwise
+        error('expertRats: unknown env "%s" (use ub, uu, sb or all)', env);
+end
+end

@@ -3,14 +3,14 @@
 %% Load dataset
 
 % unstructured dataset
-if exist("rMABpre","var") ~= 1
-    load("../../data/rMABpre_20261113.mat", "rMABpre");
-end
+% if exist("rMABpre","var") ~= 1
+%     load("../../data/rMABpre_20261113.mat", "rMABpre");
+% end
 
 % structured dataset
-% if exist("rMABpre","var") ~= 1
-%     load("../../data/rMABstr_20261113.mat", "rMABpre");
-% end
+if exist("rMABpre","var") ~= 1
+    load("../../data/rMABstr_20261113.mat", "rMABpre");
+end
 
 % lesioned dataset
 % if exist("rMABlesions","var") ~= 1
@@ -21,15 +21,15 @@ end
 
 rFitParams = struct;
 
-savedir = '/mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_unstr_rats/';
+savedir = '/mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261126_allblock_weekly_str_rats/';
 % savedir = '/n/home09/dhawale/Rishika/output/r_fits/20260912_allblock_unstr_rats/';
 slurm_file = '/mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh';  % change this maybe?
 % slurm_file = '/n/home09/dhawale/Rishika/output/r_fits/rMAB_submit.sh';
 
 %% Task, sess and round structure
 
-fitName = 'ub_all';
-rFitParams.task = '4ABunstr';
+fitName = 'sb_all';
+rFitParams.task = '4ABstr';
 % rFitParams.rounds = {1:100};
 % trials and sessions are defined individually for each animal in fitRatData.m
 
@@ -50,7 +50,7 @@ rFitParams.rnd_flag = 0;
 
 % 'expert': sessions on days > 30 fit together (>= 300 trials, first 300)
 % 'daywise': sessions in each group of training days are fit together
-rFitParams.fitType = 'expert';
+rFitParams.fitType = 'daywise';
 if strcmp(rFitParams.fitType, 'daywise')
     rFitParams.dayGroups = {1:7, 8:14, 15:21, 22:28, 29:35, 36:42, 43:49, 50:56};
     rFitParams.atleast_trials = 100; % min session length
@@ -58,11 +58,16 @@ if strcmp(rFitParams.fitType, 'daywise')
 end
 
 %% Find subj/sess list
-blocked_rats = {'Azelf', 'Bidoof', 'Emolga', ...
+blocked_rats = {'Bidoof', 'Emolga', ...
     'Giratina', 'Ivysaur', 'Jigglypuff', 'Lugia',...
-    'Ninetales', 'Onix', 'Quaxly', 'Sableye', 'Torchic',...
+    'Quaxly', 'Sableye', 'Torchic',...
     'Uxie', 'Vanillish', 'Whismur',...
     'Yamper', 'Zorua'}; 
+
+weekly_unstr_rats = {'Ivysaur', 'Jigglypuff', 'Lugia',...
+    'Quaxly', 'Sableye', 'Torchic',...
+    'Uxie', 'Vanillish', 'Whismur',...
+    'Yamper', 'Zorua'};
 
 unblocked_rats = {'test05022023', 'Blissey', 'Chikorita', 'Darkrai',...
     'Eevee', 'Goldeen', 'Hoppip', 'Inkay',...
@@ -75,6 +80,10 @@ unblocked_rats = {'test05022023', 'Blissey', 'Chikorita', 'Darkrai',...
 str_rats = {'HSB_F_006','HSB_F_007','HSB_F_008',...
     'HSB_F_009', 'HSB_F_010','HSB_F_011',...
     'HSB_F_012', 'HSB_F_013', 'HSB_F_014'};
+
+weekly_str_rats = {'HSB_F_006','HSB_F_007','HSB_F_008',...
+    'HSB_F_009', 'HSB_F_010',...
+    'HSB_F_012', 'HSB_F_014'};
 
 % dls_ub_rats = {'Torchic', 'Uxie', 'Vanillish', 'Yamper', 'Zorua'};
 % dls_uu_rats = {'Blissey', 'Darkrai', 'Inkay', 'Mesprit', 'Quilava', 'Raltz', 'Zacian', 'Alakazam'};
@@ -98,7 +107,7 @@ test_rat = {'Onix'};
 % specify subject indices - if 4ABunstr in task list then select those animals
 % subjIndices = find(contains({rMABpre.task}, rFitParams.task));
 % subjIndices = find(contains({rMABstr.task}, rFitParams.task));
-subjIndices = find(contains({rMABpre.ratName}, blocked_rats));
+subjIndices = find(contains({rMABpre.ratName}, weekly_str_rats));
 % subjIndices = find(contains({rMABlesions.ratName}, sham_rats));
 
 rFitParams.subjIndices = subjIndices;
@@ -113,8 +122,8 @@ rFitParams.subjIndices = subjIndices;
 %      "I", "Ih", "Ihl", "Igh", "Ighl", "Igsl"];
 % modelList = ["I", "Ih", "Ihl", "Igh", "Ighl", "Igsl"];
 % modelList = ["Gdmhl", "Gdmu", "Gdmuh", "Gdmuhl", "Gdmusl", "Gduhl", "Gmusl"];
-% modelList = ["Qdghl"];
-modelList = ["Q","Qd", "Qg","Qh","Qdh", "Qdg","Qgh" "Qghl", "Qdhl", "Qdghl", "B", "Bu", "Bdu", "Bduhl", "Bduh","Buhl", "Bdhl", "Gduhl", "G", "Guhl", "Gdhl", "Gdu", "Gduh", "I", "Ih", "Ihl", "Igh", "Ighl", "Igsl"];
+modelList = ["Qdghl"];
+% modelList = ["Qdghl", "Qdhl", "Qghl", "Qdgh", "Qdg", "Q", "Qd", "Qdh", "Qh", "Bduhl", "Gduhl", "Ighl"];
 fitData = 'B';
 
 for fitModel = modelList
@@ -152,7 +161,7 @@ for fitModel = modelList
     %% format sbatch command
     cmd = sprintf('cd %s/Jobs/', savepath(1:end - 1));
     disp(cmd);
-    cmd = sprintf('sbatch -J %s_%s -t 3-00:00 --array=1-17 %s %s/%s', ...
-        char(fitData),char(fitModel),char(slurm_file),'20261113_allblock_unstr_rats',savefolder(1:end-1));
+    cmd = sprintf('sbatch -J %s_%s -t 3-00:00 --array=5 %s %s/%s', ...
+        char(fitData),char(fitModel),char(slurm_file),'20261126_allblock_weekly_str_rats',savefolder(1:end-1));
     disp(cmd);
 end

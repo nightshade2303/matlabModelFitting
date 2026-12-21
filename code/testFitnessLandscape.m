@@ -15,7 +15,10 @@ addpath([codedir 'HelperFunctions/']);
 simModel = "Qdghl";
 
 % environment
-env       = 'unstr';  % 'unstr' (unstructured) or 'str' (structured)
+env       = 'str';  % 'unstr' (unstructured) or 'str' (structured)
+if ~isempty(getenv('LANDSCAPE_ENV')) % set by rLandscape_submit.sh <env>
+    env = getenv('LANDSCAPE_ENV');
+end
 pure      = false;    % false = environment as run in the task (see generateRProbSet)
 n_arms    = 4;
 n_rounds  = 100;      % sessions per parameter set
@@ -29,24 +32,21 @@ sampling   = 'rand';  % 'rand', 'sobol' or 'lhs'
 param_seed = 1;       % seed for drawing parameter sets
 sim_seed   = 2;       % seed for the simulations (same for every set)
 
-% parameter bounds: 'model' = full modelParamBounds range,
-%                   'fits'  = from Gaussian fits to the rats' fitted params:
-%                             per param, the first of raw/log/logit under which
-%                             the rats look normal (Anderson-Darling; raw if
-%                             none), a Gaussian fit in that space, then
-%                             mu +/- n_sd SD (see fitParamBounds)
-bnds_source = 'fits';
-fit_dirs = {[fitroot '20261003_allblock_unstr_rats/20261003_B_Qdghl/'], ... % ub rats
-            [fitroot '20261003_allblock_str_rats/20261022_B_Qdghl/']};      % sb rats (pooled with ub)
+% parameter bounds: 'model'     = full modelParamBounds range,
+%                   'quartiles' = from the quartiles of the rats' fitted params
+%                                 (non-parametric): per free param
+%                                 lb = median - k*(median - Q1)
+%                                 ub = median + k*(Q3 - median)
+%                                 clipped to the model bounds. Params are
+%                                 drawn uniformly in raw space (no transforms).
+bnds_source = 'quartiles';
+fit_dirs = {[fitroot '20261114_allblock_unstr_rats/20261115_B_Qdghl/'], ... % ub rats
+            [fitroot '20261114_allblock_str_rats/20261115_B_Qdghl/']};      % sb rats (pooled with ub)
 cohort_names = {'ub', 'sb'};
 fit_opts = struct;
 fit_opts.max_nll_per_trial = log(n_arms); % exclude fits with nll <= 0 / NaN (nothing fit) or nll per trial >= this (chance)
 bnd_opts = struct;
-bnd_opts.alpha  = 0.05;           % normality test significance level
-bnd_opts.n_sd   = 2;              % range = mu +/- n_sd SD
-bnd_opts.offset = 1e-3;           % keeps log/logit finite for rats at 0 (or 1)
-bnd_opts.fit_method = 'mle';      % Gaussian fit that sets the bounds: 'mle' (fitdist) or 'curve' (least squares on the histogram)
-bnd_opts.n_bins = 8;              % histogram bins for the curve fit (and the plot)
+bnd_opts.k = 3;                   % range = median - k*(median-Q1) to median + k*(Q3-median)
 
 simParamSet = struct;
 simParamSet.model      = simModel;
@@ -72,8 +72,8 @@ simParamSet.bnds_source  = bnds_source;
 switch bnds_source
     case 'model'
         % keep modelParamBounds
-    case 'fits'
-        % free params: from the pooled rats' fits; fixed params unchanged
+    case 'quartiles'
+        % free params: from the quartiles of the pooled rats' fits; fixed params unchanged
         [fit_params, cohort, fit_info] = loadFitParams(fit_dirs, fit_opts);
         bad = fit_info(fit_info.excluded, :);
         for k = 1 : height(bad)
@@ -81,9 +81,27 @@ switch bnds_source
         end
         simParamSet.fit_info = fit_info;
         model_bnds = simParamSet.model_bnds;
-        [simParamSet.param_bnds, simParamSet.param_transform, bnds_info] = ...
-            fitParamBounds(fit_params, model_bnds, free_params, bnd_opts);
-        simParamSet.transform_offset = bnd_opts.offset;
+        n_params = size(model_bnds, 2);
+
+        bnds_info = struct;
+        bnds_info.k       = bnd_opts.k;
+        bnds_info.q1      = NaN(1, n_params);
+        bnds_info.median  = NaN(1, n_params);
+        bnds_info.q3      = NaN(1, n_params);
+        bnds_info.raw_lb  = NaN(1, n_params);   % before clipping to the model bounds
+        bnds_info.raw_ub  = NaN(1, n_params);
+        bnds_info.clipped = false(2, n_params); % [lb; ub] clipped to the model bound
+        for p = free_params
+            q = quantile(fit_params(:,p), [0.25 0.5 0.75]);
+            bnds_info.q1(p) = q(1); bnds_info.median(p) = q(2); bnds_info.q3(p) = q(3);
+            bnds_info.raw_lb(p) = q(2) - bnd_opts.k * (q(2) - q(1));
+            bnds_info.raw_ub(p) = q(2) + bnd_opts.k * (q(3) - q(2));
+            lb = max(bnds_info.raw_lb(p), model_bnds(1,p));
+            ub = min(bnds_info.raw_ub(p), model_bnds(2,p));
+            bnds_info.clipped(:,p) = [lb > bnds_info.raw_lb(p); ub < bnds_info.raw_ub(p)];
+            simParamSet.param_bnds(:,p) = [lb; ub];
+        end
+        simParamSet.param_transform = repmat("none", 1, n_params); % uniform draws in raw space
 
         simParamSet.fit_dirs     = fit_dirs;
         simParamSet.cohort_names = cohort_names;
@@ -91,94 +109,54 @@ switch bnds_source
         simParamSet.cohort       = cohort;
         simParamSet.bnds_info    = bnds_info;
 
-        fprintf(['Gaussian fits to %d rats (%s). Space = first of raw/log/logit passing Anderson-Darling (alpha %g), raw if none.\n' ...
-            'Bounds = mu +/- %g SD of the %s fit, in that space, clipped to the model bounds.\n'], ...
+        fprintf(['Quartiles of %d rats (%s). Bounds = median - %g*(median-Q1) to median + %g*(Q3-median),\n' ...
+            'clipped to the model bounds; params drawn uniformly in raw space.\n'], ...
             size(fit_params,1), strjoin(compose('%s %d', string(cohort_names(:)), histcounts(cohort, 0.5:1:numel(fit_dirs)+0.5)'), ', '), ...
-            bnd_opts.alpha, bnd_opts.n_sd, upper(bnd_opts.fit_method));
-        fprintf('  %-11s %-6s %-11s %-22s %-36s %-32s %-5s %s\n', 'param', 'space', 'normal?', 'A-D p (none/log/logit)', ...
-            'MLE mu [95% CI]   sd [95% CI]', 'curve mu [95% CI]   sd', 'R2', 'new bounds (raw)');
+            bnd_opts.k, bnd_opts.k);
+        fprintf('  %-11s %8s %8s %8s   %-22s %-22s %s\n', 'param', 'Q1', 'median', 'Q3', 'unclipped range', 'model bounds', 'sim range');
         for p = free_params
-            pv = sprintf('%.3f ', bnds_info.pvals{p});
-            if bnds_info.normal(p), nrm = 'yes'; else, nrm = 'NOT NORMAL'; end
-            fprintf('  %-11s %-6s %-11s %-22s %6.3f [%6.3f %6.3f] %5.3f [%5.3f %5.3f]  %6.3f [%6.3f %6.3f] %5.3f  %5.2f [%7.3f, %7.3f]\n', ...
-                param_names(p), bnds_info.space(p), nrm, pv, ...
-                bnds_info.mle_mu(p), bnds_info.mle_mu_ci(:,p), bnds_info.mle_sd(p), bnds_info.mle_sd_ci(:,p), ...
-                bnds_info.curve_mu(p), bnds_info.curve_mu_ci(:,p), bnds_info.curve_sd(p), bnds_info.curve_r2(p), ...
-                simParamSet.param_bnds(1,p), simParamSet.param_bnds(2,p));
+            clip_note = '';
+            if any(bnds_info.clipped(:,p)), clip_note = ' (clipped)'; end
+            fprintf('  %-11s %8.3f %8.3f %8.3f   [%8.3f, %8.3f]   [%8.3f, %8.3f]   [%8.3f, %8.3f]%s\n', ...
+                param_names(p), bnds_info.q1(p), bnds_info.median(p), bnds_info.q3(p), ...
+                bnds_info.raw_lb(p), bnds_info.raw_ub(p), model_bnds(1,p), model_bnds(2,p), ...
+                simParamSet.param_bnds(1,p), simParamSet.param_bnds(2,p), clip_note);
         end
-        flagged = free_params(~isnan(bnds_info.curve_mu(free_params)) & ~bnds_info.curve_ok(free_params));
-        if ~isempty(flagged)
-            msg = sprintf('Curve fit ended at its limits (center at the data edge or width at max) for: %s.', ...
-                strjoin(param_names(flagged), ', '));
-            if strcmp(bnd_opts.fit_method, 'curve')
-                msg = [msg ' Their bounds use the MLE fit instead.'];
-            end
-            warning(msg); %#ok<SPWRN>
-        end
-        if ~all(bnds_info.normal(free_params))
-            warning('No transform looks normal for: %s. Using a Gaussian fit in raw space for these.', ...
-                strjoin(param_names(free_params(~bnds_info.normal(free_params))), ', '));
-        end
-        collapsed = free_params(simParamSet.param_bnds(1, free_params) == simParamSet.param_bnds(2, free_params));
+        collapsed = free_params(simParamSet.param_bnds(1, free_params) >= simParamSet.param_bnds(2, free_params));
         if ~isempty(collapsed)
             warning('Bounds collapse to one value for: %s. These params will be fixed.', ...
                 strjoin(param_names(collapsed), ', '));
         end
 
-        % diagnostic plot per param: the histogram the curve was fit to (stacked
-        % by cohort), the MLE and curve-fit Gaussians, and the simulation range
-        % (skipped in batch jobs: no display)
+        % diagnostic plot per param: rats' fitted values (stacked by cohort),
+        % quartiles and the simulation range (skipped in batch jobs: no display)
         if ~batchStartupOptionUsed
             h_fits = figure('Position', [100 100 1200 800]);
             tiledlayout('flow', 'TileSpacing', 'compact');
             for p = free_params
                 nexttile; hold on;
-                t = bnds_info.space(p);
-                y = transformParams(fit_params(:,p), t, bnd_opts.offset, 'forward');
-                edges = bnds_info.hist_edges{p};
-                if isempty(edges), edges = y(1) + [-0.5 0.5]; end % all rats at one value
-                bw = edges(2) - edges(1);
+                x = fit_params(:,p);
+                edges = linspace(min([x; simParamSet.param_bnds(1,p)]), max([x; simParamSet.param_bnds(2,p)]), 21);
+                if edges(1) == edges(end), edges = x(1) + [-0.5 0.5]; end % all rats at one value
                 centers = (edges(1:end-1) + edges(2:end)) / 2;
                 counts_by_cohort = zeros(numel(centers), numel(fit_dirs));
                 for k = 1 : numel(fit_dirs)
-                    counts_by_cohort(:, k) = histcounts(y(cohort == k), edges);
+                    counts_by_cohort(:, k) = histcounts(x(cohort == k), edges);
                 end
                 hb = bar(centers, counts_by_cohort, 1, 'stacked', 'FaceAlpha', 0.6);
                 for k = 1 : numel(fit_dirs), hb(k).DisplayName = cohort_names{k}; end
-
-                y_bnds = transformParams(simParamSet.param_bnds(:,p), t, bnd_opts.offset, 'forward');
-                yy = linspace(min([edges(:); y_bnds]), max([edges(:); y_bnds]), 300);
-                if ~isnan(bnds_info.mle_mu(p))
-                    plot(yy, normpdf(yy, bnds_info.mle_mu(p), bnds_info.mle_sd(p)) * numel(y) * bw, ...
-                        'k-', 'LineWidth', 1.5, 'DisplayName', 'MLE');
-                end
-                if ~isnan(bnds_info.curve_mu(p))
-                    % the fitted curve itself (its own height a, not rescaled)
-                    plot(yy, bnds_info.curve_a(p) * exp(-((yy - bnds_info.curve_mu(p)) / (sqrt(2)*bnds_info.curve_sd(p))).^2), ...
-                        'r--', 'LineWidth', 1.5, 'DisplayName', 'curve fit');
-                end
-                xline(y_bnds, 'k:', 'LineWidth', 1, 'HandleVisibility', 'off');
-
-                if t == "none", xlabel(param_names(p)); else, xlabel(sprintf('%s(%s)', t, param_names(p))); end
-                ylabel('# rats');
-                p_space = bnds_info.pvals{p}(bnds_info.tried{p} == t); % A-D p in the plotted space
-                ttl = sprintf('A-D p = %.3f, curve R^2 = %.2f', p_space, bnds_info.curve_r2(p));
-                if ~isnan(bnds_info.curve_mu(p)) && ~bnds_info.curve_ok(p)
-                    ttl = [ttl ' (curve at limit)'];
-                end
-                if ~bnds_info.normal(p)
-                    title({'NOT NORMAL (raw)', ttl}, 'Color', [0.8 0 0]);
-                else
-                    title(ttl);
-                end
+                xline(bnds_info.median(p), 'k-', 'LineWidth', 1.5, 'DisplayName', 'median');
+                xline([bnds_info.q1(p) bnds_info.q3(p)], 'k--', 'LineWidth', 1, 'DisplayName', 'Q1 / Q3');
+                xline(simParamSet.param_bnds(:,p), 'r:', 'LineWidth', 1.5, 'DisplayName', 'sim range');
+                xlabel(param_names(p)); ylabel('# rats');
             end
             lgd = legend;
             lgd.Layout.Tile = 'east'; % outside the panels
-            sgtitle(sprintf('%s: Gaussian fits to %d rats; dotted = \\pm%g SD range (%s)', ...
-                simModel, size(fit_params,1), bnd_opts.n_sd, upper(bnd_opts.fit_method)));
+            sgtitle(sprintf('%s: %d rats; red dotted = median - %g(med-Q1) to median + %g(Q3-med)', ...
+                simModel, size(fit_params,1), bnd_opts.k, bnd_opts.k));
         end
     otherwise
-        error('bnds_source must be ''model'' or ''fits''');
+        error('bnds_source must be ''model'' or ''quartiles''');
 end
 
 % sessions: every parameter set is simulated on these same sessions
@@ -217,6 +195,7 @@ end
 % under Slurm: start a pool sized to the allocation (otherwise parfor opens
 % the default pool, which may use more cores than were allocated)
 n_workers = str2double(getenv('SLURM_CPUS_PER_TASK'));
+own_pool = false; % true if this script started the pool (then it also closes it)
 if simParamSet.use_parfor && ~isnan(n_workers) && n_workers > 1 && isempty(gcp('nocreate'))
     pc = parcluster('Processes');
     % per-job storage dir so concurrent jobs don't clash in ~/.matlab
@@ -225,14 +204,31 @@ if simParamSet.use_parfor && ~isnan(n_workers) && n_workers > 1 && isempty(gcp('
     pc.JobStorageLocation = job_storage;
     pc.NumWorkers = n_workers;
     parpool(pc, n_workers);
+    own_pool = true;
 end
 
-tic;
-fL = computeFitnessLandscape(simParamSet, n_sets);
-fprintf('Simulated %d sets in %.1f min\n', n_sets, toc/60);
+% simulate and save; the pool started above is shut down afterwards (also on
+% error), so the workers exit cleanly before MATLAB and the Slurm job end
+try
+    tic;
+    fL = computeFitnessLandscape(simParamSet, n_sets);
+    fprintf('Simulated %d sets in %.1f min\n', n_sets, toc/60);
 
-save(savefile, 'fL', 'simParamSet', '-v7.3');
-fprintf('Saved %s\n', savefile);
+    save(savefile, 'fL', 'simParamSet', '-v7.3');
+    fprintf('Saved %s\n', savefile);
+    run_err = [];
+catch run_err
+end
+if own_pool
+    delete(gcp('nocreate'));
+    if exist(job_storage, 'dir') == 7
+        rmdir(job_storage, 's');
+    end
+    fprintf('Closed the parallel pool\n');
+end
+if ~isempty(run_err)
+    rethrow(run_err);
+end
 
 %% quick look: top parameter sets vs all sets
 

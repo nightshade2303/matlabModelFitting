@@ -1,542 +1,203 @@
 # unblockedunstr
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Q/Jobs/
-# sbatch -J B_Q -t 3-00:00 --array=20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Q
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qgmhl/Jobs/
-# sbatch -J B_Qgmhl -t 3-00:00 --array=14 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdmhl/Jobs/
-# sbatch -J B_Qdmhl -t 3-00:00 --array=3,12,18 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdgmh/Jobs/
-# sbatch -J B_Qdgmh -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdgmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdgm/Jobs/
-# sbatch -J B_Qdgm -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdgm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdgmhl/Jobs/
-# sbatch -J B_Qdgmhl -t 3-00:00 --array=18 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdgmuhl/Jobs/
-# sbatch -J B_Qdgmuhl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdgmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdgmsl/Jobs/
-# sbatch -J B_Qdgmsl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdgmsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdgmusl/Jobs/
-# sbatch -J B_Qdgmusl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdgmusl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qgmsl/Jobs/
-# sbatch -J B_Qgmsl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qgmsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdgsl/Jobs/
-# sbatch -J B_Qdgsl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdgsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Qdgms/Jobs/
-# sbatch -J B_Qdgms -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Qdgms
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_B/Jobs/
-# sbatch -J B_B -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_B
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Bmuhl/Jobs/
-# sbatch -J B_Bmuhl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Bmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Bduhl/Jobs/
-# sbatch -J B_Bduhl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Bduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Bdmhl/Jobs/
-# sbatch -J B_Bdmhl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Bdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Bdmuh/Jobs/
-# sbatch -J B_Bdmuh -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Bdmuh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Bdmu/Jobs/
-# sbatch -J B_Bdmu -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Bdmu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Bdmuhl/Jobs/
-# sbatch -J B_Bdmuhl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Bdmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_I/Jobs/
-# sbatch -J B_I -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_I
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Ih/Jobs/
-# sbatch -J B_Ih -t 3-00:00 --array=9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Ih
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Ihl/Jobs/
-# sbatch -J B_Ihl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Ihl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Igh/Jobs/
-# sbatch -J B_Igh -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Igh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Ighl/Jobs/
-# sbatch -J B_Ighl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Ighl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261023_B_Igsl/Jobs/
-# sbatch -J B_Igsl -t 3-00:00 --array=1-21 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261023_B_Igsl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Qdghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Qdhl/Jobs/
+# sbatch -J B_Qdhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Qdhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Qghl/Jobs/
+# sbatch -J B_Qghl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Qghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Qdgh/Jobs/
+# sbatch -J B_Qdgh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Qdgh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Qdg/Jobs/
+# sbatch -J B_Qdg -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Qdg
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Q/Jobs/
+# sbatch -J B_Q -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Q
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Qd/Jobs/
+# sbatch -J B_Qd -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Qd
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Qdh/Jobs/
+# sbatch -J B_Qdh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Qdh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Qh/Jobs/
+# sbatch -J B_Qh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Qh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Bduhl/Jobs/
+# sbatch -J B_Bduhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Bduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Gduhl/Jobs/
+# sbatch -J B_Gduhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Gduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_rats/20261115_B_Ighl/Jobs/
+# sbatch -J B_Ighl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_rats/20261115_B_Ighl
 
 ##### unstructured unblocked cv run
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Q/Jobs/
-# sbatch -J B_Q -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Q
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qgmhl/Jobs/
-# sbatch -J B_Qgmhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdmhl/Jobs/
-# sbatch -J B_Qdmhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdgmh/Jobs/
-# sbatch -J B_Qdgmh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdgmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdgm/Jobs/
-# sbatch -J B_Qdgm -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdgm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdgmhl/Jobs/
-# sbatch -J B_Qdgmhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdgmuhl/Jobs/
-# sbatch -J B_Qdgmuhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdgmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdgmsl/Jobs/
-# sbatch -J B_Qdgmsl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdgmsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdgmusl/Jobs/
-# sbatch -J B_Qdgmusl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdgmusl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qgmsl/Jobs/
-# sbatch -J B_Qgmsl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qgmsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdgsl/Jobs/
-# sbatch -J B_Qdgsl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdgsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Qdgms/Jobs/
-# sbatch -J B_Qdgms -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Qdgms
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_B/Jobs/
-# sbatch -J B_B -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_B
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Bmuhl/Jobs/
-# sbatch -J B_Bmuhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Bmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Bduhl/Jobs/
-# sbatch -J B_Bduhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Bduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Bdmhl/Jobs/
-# sbatch -J B_Bdmhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Bdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Bdmuh/Jobs/
-# sbatch -J B_Bdmuh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Bdmuh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Bdmu/Jobs/
-# sbatch -J B_Bdmu -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Bdmu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Bdmuhl/Jobs/
-# sbatch -J B_Bdmuhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Bdmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Gdmhl/Jobs/
-# sbatch -J B_Gdmhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Gdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Gdmu/Jobs/
-# sbatch -J B_Gdmu -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Gdmu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Gdmuh/Jobs/
-# sbatch -J B_Gdmuh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Gdmuh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Gdmuhl/Jobs/
-# sbatch -J B_Gdmuhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Gdmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Gdmusl/Jobs/
-# sbatch -J B_Gdmusl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Gdmusl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Gduhl/Jobs/
-# sbatch -J B_Gduhl -t 14-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Gduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Gmusl/Jobs/
-# sbatch -J B_Gmusl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Gmusl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_I/Jobs/
-# sbatch -J B_I -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_I
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Ih/Jobs/
-# sbatch -J B_Ih -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Ih
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Ihl/Jobs/
-# sbatch -J B_Ihl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Ihl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Igh/Jobs/
-# sbatch -J B_Igh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Igh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Ighl/Jobs/
-# sbatch -J B_Ighl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Ighl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261026_B_Igsl/Jobs/
-# sbatch -J B_Igsl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261026_B_Igsl
-
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Qdghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Qdhl/Jobs/
+# sbatch -J B_Qdhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Qdhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Qghl/Jobs/
+# sbatch -J B_Qghl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Qghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Qdgh/Jobs/
+# sbatch -J B_Qdgh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Qdgh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Qdg/Jobs/
+# sbatch -J B_Qdg -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Qdg
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Q/Jobs/
+# sbatch -J B_Q -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Q
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Qd/Jobs/
+# sbatch -J B_Qd -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Qd
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Qdh/Jobs/
+# sbatch -J B_Qdh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Qdh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Qh/Jobs/
+# sbatch -J B_Qh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Qh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Bduhl/Jobs/
+# sbatch -J B_Bduhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Bduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Gduhl/Jobs/
+# sbatch -J B_Gduhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Gduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_unstr_cv_rats/20261115_B_Ighl/Jobs/
+# sbatch -J B_Ighl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_unstr_cv_rats/20261115_B_Ighl
 
 
 
 #### unstructured blocked non-cv run
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Q/Jobs/
-# sbatch -J B_Q -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Q
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qgmhl/Jobs/
-# sbatch -J B_Qgmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdmhl/Jobs/
-# sbatch -J B_Qdmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdgmh/Jobs/
-# sbatch -J B_Qdgmh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdgmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdgm/Jobs/
-# sbatch -J B_Qdgm -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdgm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdgmhl/Jobs/
-# sbatch -J B_Qdgmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdgmuhl/Jobs/
-# sbatch -J B_Qdgmuhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdgmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdgmsl/Jobs/
-# sbatch -J B_Qdgmsl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdgmsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdgmusl/Jobs/
-# sbatch -J B_Qdgmusl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdgmusl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qgmsl/Jobs/
-# sbatch -J B_Qgmsl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qgmsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdgsl/Jobs/
-# sbatch -J B_Qdgsl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdgsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Qdgms/Jobs/
-# sbatch -J B_Qdgms -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Qdgms
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_B/Jobs/
-# sbatch -J B_B -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_B
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Bmuhl/Jobs/
-# sbatch -J B_Bmuhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Bmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Bduhl/Jobs/
-# sbatch -J B_Bduhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Bduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Bdmhl/Jobs/
-# sbatch -J B_Bdmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Bdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Bdmuh/Jobs/
-# sbatch -J B_Bdmuh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Bdmuh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Bdmu/Jobs/
-# sbatch -J B_Bdmu -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Bdmu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Bdmuhl/Jobs/
-# sbatch -J B_Bdmuhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Bdmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_I/Jobs/
-# sbatch -J B_I -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_I
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Ih/Jobs/
-# sbatch -J B_Ih -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Ih
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Ihl/Jobs/
-# sbatch -J B_Ihl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Ihl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Igh/Jobs/
-# sbatch -J B_Igh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Igh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Ighl/Jobs/
-# sbatch -J B_Ighl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Ighl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261003_B_Igsl/Jobs/
-# sbatch -J B_Igsl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261003_B_Igsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261015_B_Gdmhl/Jobs/
-# sbatch -J B_Gdmhl -t 10-00:00 --array=1-17 --nodelist=server2 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261015_B_Gdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261015_B_Gdmu/Jobs/
-# sbatch -J B_Gdmu -t 10-00:00 --array=1-17 --nodelist=server2 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261015_B_Gdmu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261015_B_Gdmuh/Jobs/
-# sbatch -J B_Gdmuh -t 10-00:00 --array=1-17 --nodelist=server2 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261015_B_Gdmuh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261015_B_Gdmuhl/Jobs/
-# sbatch -J B_Gdmuhl -t 10-00:00 --array=1-17 --nodelist=server2 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261015_B_Gdmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261015_B_Gdmusl/Jobs/
-# sbatch -J B_Gdmusl -t 10-00:00 --array=1-17 --nodelist=server2 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261015_B_Gdmusl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261015_B_Gduhl/Jobs/
-# sbatch -J B_Gduhl -t 10-00:00 --array=1-17 --nodelist=server2 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261015_B_Gduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261015_B_Gmusl/Jobs/
-# sbatch -J B_Gmusl -t 10-00:00 --array=1-17 --nodelist=server2 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261015_B_Gmusl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Qdghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Qdhl/Jobs/
+# sbatch -J B_Qdhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Qdhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Qghl/Jobs/
+# sbatch -J B_Qghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Qghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Qdgh/Jobs/
+# sbatch -J B_Qdgh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Qdgh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Qdg/Jobs/
+# sbatch -J B_Qdg -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Qdg
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Q/Jobs/
+# sbatch -J B_Q -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Q
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Qd/Jobs/
+# sbatch -J B_Qd -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Qd
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Qdh/Jobs/
+# sbatch -J B_Qdh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Qdh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Qh/Jobs/
+# sbatch -J B_Qh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Qh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Bduhl/Jobs/
+# sbatch -J B_Bduhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Bduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Gduhl/Jobs/
+# sbatch -J B_Gduhl -t 14-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Gduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Ighl/Jobs/
+# sbatch -J B_Ighl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Ighl
 
 ### cross-validated runs
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Q/Jobs/
-# sbatch -J B_Q -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Q
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qgmhl/Jobs/
-# sbatch -J B_Qgmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdmhl/Jobs/
-# sbatch -J B_Qdmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdgmh/Jobs/
-# sbatch -J B_Qdgmh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdgmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdgm/Jobs/
-# sbatch -J B_Qdgm -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdgm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdgmhl/Jobs/
-# sbatch -J B_Qdgmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdgmuhl/Jobs/
-# sbatch -J B_Qdgmuhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdgmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdgmsl/Jobs/
-# sbatch -J B_Qdgmsl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdgmsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdgmusl/Jobs/
-# sbatch -J B_Qdgmusl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdgmusl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qgmsl/Jobs/
-# sbatch -J B_Qgmsl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qgmsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdgsl/Jobs/
-# sbatch -J B_Qdgsl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdgsl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Qdgms/Jobs/
-# sbatch -J B_Qdgms -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Qdgms
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_B/Jobs/
-# sbatch -J B_B -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_B
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Bmuhl/Jobs/
-# sbatch -J B_Bmuhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Bmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Bduhl/Jobs/
-# sbatch -J B_Bduhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Bduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Bdmhl/Jobs/
-# sbatch -J B_Bdmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Bdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Bdmuh/Jobs/
-# sbatch -J B_Bdmuh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Bdmuh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Bdmu/Jobs/
-# sbatch -J B_Bdmu -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Bdmu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Bdmuhl/Jobs/
-# sbatch -J B_Bdmuhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Bdmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Gdmhl/Jobs/
-# sbatch -J B_Gdmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Gdmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Gdmu/Jobs/
-# sbatch -J B_Gdmu -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Gdmu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Gdmuh/Jobs/
-# sbatch -J B_Gdmuh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Gdmuh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Gdmuhl/Jobs/
-# sbatch -J B_Gdmuhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Gdmuhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Gdmusl/Jobs/
-# sbatch -J B_Gdmusl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Gdmusl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Gduhl/Jobs/
-# sbatch -J B_Gduhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Gduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Gmusl/Jobs/
-# sbatch -J B_Gmusl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Gmusl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_I/Jobs/
-# sbatch -J B_I -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_I
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Ih/Jobs/
-# sbatch -J B_Ih -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Ih
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Ihl/Jobs/
-# sbatch -J B_Ihl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Ihl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Igh/Jobs/
-# sbatch -J B_Igh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Igh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Ighl/Jobs/
-# sbatch -J B_Ighl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Ighl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261026_B_Igsl/Jobs/
-# sbatch -J B_Igsl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261026_B_Igsl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Qdghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Qdhl/Jobs/
+# sbatch -J B_Qdhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Qdhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Qghl/Jobs/
+# sbatch -J B_Qghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Qghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Qdgh/Jobs/
+# sbatch -J B_Qdgh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Qdgh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Qdg/Jobs/
+# sbatch -J B_Qdg -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Qdg
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Q/Jobs/
+# sbatch -J B_Q -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Q
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Qd/Jobs/
+# sbatch -J B_Qd -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Qd
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Qdh/Jobs/
+# sbatch -J B_Qdh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Qdh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Qh/Jobs/
+# sbatch -J B_Qh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Qh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Bduhl/Jobs/
+# sbatch -J B_Bduhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Bduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Gduhl/Jobs/
+# sbatch -J B_Gduhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Gduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_cv_rats/20261115_B_Ighl/Jobs/
+# sbatch -J B_Ighl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_cv_rats/20261115_B_Ighl
 
 
 
 #### structured
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Q/Jobs/
-# sbatch -J B_Q -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Q
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Qd/Jobs/
-# sbatch -J B_Qd -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Qd
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Qg/Jobs/
-# sbatch -J B_Qg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Qg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Qh/Jobs/
-# sbatch -J B_Qh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Qh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Qdh/Jobs/
-# sbatch -J B_Qdh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Qdh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Qdg/Jobs/
-# sbatch -J B_Qdg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Qdg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Qgh/Jobs/
-# sbatch -J B_Qgh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Qgh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Qghl/Jobs/
-# sbatch -J B_Qghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Qghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Qdhl/Jobs/
-# sbatch -J B_Qdhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Qdhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Qdghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_B/Jobs/
-# sbatch -J B_B -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_B
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Bu/Jobs/
-# sbatch -J B_Bu -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Bu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Bdu/Jobs/
-# sbatch -J B_Bdu -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Bdu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Bduhl/Jobs/
-# sbatch -J B_Bduhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Bduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Bduh/Jobs/
-# sbatch -J B_Bduh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Bduh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Buhl/Jobs/
-# sbatch -J B_Buhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Buhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Bdhl/Jobs/
-# sbatch -J B_Bdhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Bdhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Gduhl/Jobs/
-# sbatch -J B_Gduhl -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Gduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_G/Jobs/
-# sbatch -J B_G -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_G
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Guhl/Jobs/
-# sbatch -J B_Guhl -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Guhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Gdhl/Jobs/
-# sbatch -J B_Gdhl -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Gdhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Gdu/Jobs/
-# sbatch -J B_Gdu -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Gdu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Gduh/Jobs/
-# sbatch -J B_Gduh -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Gduh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_I/Jobs/
-# sbatch -J B_I -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_I
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Ih/Jobs/
-# sbatch -J B_Ih -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Ih
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Ihl/Jobs/
-# sbatch -J B_Ihl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Ihl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Igh/Jobs/
-# sbatch -J B_Igh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Igh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Ighl/Jobs/
-# sbatch -J B_Ighl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Ighl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_rats/20261113_B_Igsl/Jobs/
-# sbatch -J B_Igsl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_rats/20261113_B_Igsl
-
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Qdghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Qdhl/Jobs/
+# sbatch -J B_Qdhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Qdhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Qghl/Jobs/
+# sbatch -J B_Qghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Qghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Qdgh/Jobs/
+# sbatch -J B_Qdgh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Qdgh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Qdg/Jobs/
+# sbatch -J B_Qdg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Qdg
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Q/Jobs/
+# sbatch -J B_Q -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Q
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Qd/Jobs/
+# sbatch -J B_Qd -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Qd
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Qdh/Jobs/
+# sbatch -J B_Qdh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Qdh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Qh/Jobs/
+# sbatch -J B_Qh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Qh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Bduhl/Jobs/
+# sbatch -J B_Bduhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Bduhl
+# # cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Gduhl/Jobs/
+# # sbatch -J B_Gduhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Gduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Ighl/Jobs/
+# sbatch -J B_Ighl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Ighl
 
 
 ### sturtcured cv rats
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Q/Jobs/
-# sbatch -J B_Q -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Q
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Qd/Jobs/
-# sbatch -J B_Qd -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Qd
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Qg/Jobs/
-# sbatch -J B_Qg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Qg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Qh/Jobs/
-# sbatch -J B_Qh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Qh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Qdh/Jobs/
-# sbatch -J B_Qdh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Qdh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Qdg/Jobs/
-# sbatch -J B_Qdg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Qdg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Qgh/Jobs/
-# sbatch -J B_Qgh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Qgh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Qghl/Jobs/
-# sbatch -J B_Qghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Qghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Qdhl/Jobs/
-# sbatch -J B_Qdhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Qdhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Qdghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_B/Jobs/
-# sbatch -J B_B -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_B
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Bu/Jobs/
-# sbatch -J B_Bu -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Bu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Bdu/Jobs/
-# sbatch -J B_Bdu -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Bdu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Bduhl/Jobs/
-# sbatch -J B_Bduhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Bduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Bduh/Jobs/
-# sbatch -J B_Bduh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Bduh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Buhl/Jobs/
-# sbatch -J B_Buhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Buhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Bdhl/Jobs/
-# sbatch -J B_Bdhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Bdhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Gduhl/Jobs/
-# sbatch -J B_Gduhl -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Gduhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_G/Jobs/
-# sbatch -J B_G -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_G
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Guhl/Jobs/
-# sbatch -J B_Guhl -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Guhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Gdhl/Jobs/
-# sbatch -J B_Gdhl -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Gdhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Gdu/Jobs/
-# sbatch -J B_Gdu -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Gdu
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Gduh/Jobs/
-# sbatch -J B_Gduh -t 14-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Gduh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_I/Jobs/
-# sbatch -J B_I -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_I
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Ih/Jobs/
-# sbatch -J B_Ih -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Ih
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Ihl/Jobs/
-# sbatch -J B_Ihl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Ihl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Igh/Jobs/
-# sbatch -J B_Igh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Igh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Ighl/Jobs/
-# sbatch -J B_Ighl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Ighl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261113_allblock_str_cv_rats/20261113_B_Igsl/Jobs/
-# sbatch -J B_Igsl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261113_allblock_str_cv_rats/20261113_B_Igsl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Qdghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Qdhl/Jobs/
+# sbatch -J B_Qdhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Qdhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Qghl/Jobs/
+# sbatch -J B_Qghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Qghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Qdgh/Jobs/
+# sbatch -J B_Qdgh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Qdgh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Qdg/Jobs/
+# sbatch -J B_Qdg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Qdg
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Q/Jobs/
+# sbatch -J B_Q -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Q
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Qd/Jobs/
+# sbatch -J B_Qd -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Qd
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Qdh/Jobs/
+# sbatch -J B_Qdh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Qdh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Qh/Jobs/
+# sbatch -J B_Qh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Qh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Bduhl/Jobs/
+# sbatch -J B_Bduhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Bduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Gduhl/Jobs/
+# sbatch -J B_Gduhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Gduhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_cv_rats/20261117_B_Ighl/Jobs/
+# sbatch -J B_Ighl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_cv_rats/20261117_B_Ighl
 
 
 # weekly fits
 # structured
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_weekly_str_rats/20261027_B_Qdgmhl/Jobs/
-# sbatch -J B_Qdgmhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_weekly_str_rats/20261027_B_Qdgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_weekly_str_rats/20261030_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_weekly_str_rats/20261030_B_Qdghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_weekly_str_rats/20261102_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_weekly_str_rats/20261102_B_Qdghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_str_rats/20261116_B_Q/Jobs/
+# sbatch -J B_Q -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_str_rats/20261116_B_Q
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_str_rats/20261116_B_Qd/Jobs/
+# sbatch -J B_Qd -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_str_rats/20261116_B_Qd
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_str_rats/20261116_B_Qdh/Jobs/
+# sbatch -J B_Qdh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_str_rats/20261116_B_Qdh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_str_rats/20261116_B_Qdhl/Jobs/
+# sbatch -J B_Qdhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_str_rats/20261116_B_Qdhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_str_rats/20261119_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=1-7 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_str_rats/20261119_B_Qdghl
 
 # unstr blocked
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_weekly_unstr_rats/20261028_B_Qdgmhl/Jobs/
-# sbatch -J B_Qdgmhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_weekly_unstr_rats/20261028_B_Qdgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_weekly_unstr_rats/20261030_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_weekly_unstr_rats/20261030_B_Qdghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_weekly_unstr_rats/20261103_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_weekly_unstr_rats/20261103_B_Qdghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_unstr_rats/20261115_B_Q/Jobs/
+# sbatch -J B_Q -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_unstr_rats/20261115_B_Q
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_unstr_rats/20261115_B_Qd/Jobs/
+# sbatch -J B_Qd -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_unstr_rats/20261115_B_Qd
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_unstr_rats/20261115_B_Qdh/Jobs/
+# sbatch -J B_Qdh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_unstr_rats/20261115_B_Qdh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_unstr_rats/20261115_B_Qdhl/Jobs/
+# sbatch -J B_Qdhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_unstr_rats/20261115_B_Qdhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_weekly_unstr_rats/20261119_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=1-11 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_weekly_unstr_rats/20261119_B_Qdghl
+
 
 ## unstr unblocked
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_weekly_unstr_rats/20261028_B_Qdgmhl/Jobs/
-# sbatch -J B_Qdgmhl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_weekly_unstr_rats/20261028_B_Qdgmhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_weekly_unstr_rats/20261030_B_Qdghl/Jobs/
-# sbatch -J B_Qdghl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_weekly_unstr_rats/20261030_B_Qdghl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_unblock_weekly_unstr_rats/20261115_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_unblock_weekly_unstr_rats/20261115_B_Qdghl
 
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261126_allblock_weekly_str_rats/20261126_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=5 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261126_allblock_weekly_str_rats/20261126_B_Qdghl
 
-## additional models 
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261105_B_Qg/Jobs/
-# sbatch -J B_Qg -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261105_B_Qg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261105_B_Qd/Jobs/
-# sbatch -J B_Qd -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261105_B_Qd
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261105_B_Qghl/Jobs/
-# sbatch -J B_Qghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261105_B_Qghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261105_B_Qdhl/Jobs/
-# sbatch -J B_Qdhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261105_B_Qdhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261105_B_Qg/Jobs/
-# sbatch -J B_Qg -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261105_B_Qg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261105_B_Qd/Jobs/
-# sbatch -J B_Qd -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261105_B_Qd
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261105_B_Qghl/Jobs/
-# sbatch -J B_Qghl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261105_B_Qghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261105_B_Qdhl/Jobs/
-# sbatch -J B_Qdhl -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261105_B_Qdhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261028_B_Qm/Jobs/
-# sbatch -J B_Qm -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261028_B_Qm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261028_B_Qdm/Jobs/
-# sbatch -J B_Qdm -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261028_B_Qdm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261028_B_Qdh/Jobs/
-# sbatch -J B_Qdh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261028_B_Qdh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261028_B_Qdmh/Jobs/
-# sbatch -J B_Qdmh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261028_B_Qdmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261028_B_Qmh/Jobs/
-# sbatch -J B_Qmh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261028_B_Qmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261028_B_Qh/Jobs/
-# sbatch -J B_Qh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261028_B_Qh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261028_B_Qdg/Jobs/
-# sbatch -J B_Qdg -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261028_B_Qdg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_rats/20261028_B_Qdgh/Jobs/
-# sbatch -J B_Qdgh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_rats/20261028_B_Qdgh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261028_B_Qm/Jobs/
-# sbatch -J B_Qm -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261028_B_Qm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261028_B_Qdm/Jobs/
-# sbatch -J B_Qdm -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261028_B_Qdm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261028_B_Qdh/Jobs/
-# sbatch -J B_Qdh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261028_B_Qdh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261028_B_Qdmh/Jobs/
-# sbatch -J B_Qdmh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261028_B_Qdmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261028_B_Qmh/Jobs/
-# sbatch -J B_Qmh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261028_B_Qmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261028_B_Qh/Jobs/
-# sbatch -J B_Qh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261028_B_Qh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261028_B_Qdg/Jobs/
-# sbatch -J B_Qdg -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261028_B_Qdg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_unblock_unstr_cv_rats/20261028_B_Qdgh/Jobs/
-# sbatch -J B_Qdgh -t 3-00:00 --array=1-20 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_unblock_unstr_cv_rats/20261028_B_Qdgh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261126_allblock_weekly_str_rats/20261209_B_Qdghl/Jobs/
+# sbatch -J B_Qdghl -t 3-00:00 --array=5 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261126_allblock_weekly_str_rats/20261209_B_Qdghl
 
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261028_B_Qm/Jobs/
-# sbatch -J B_Qm -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261028_B_Qm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261028_B_Qdm/Jobs/
-# sbatch -J B_Qdm -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261028_B_Qdm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261028_B_Qdh/Jobs/
-# sbatch -J B_Qdh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261028_B_Qdh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261028_B_Qdmh/Jobs/
-# sbatch -J B_Qdmh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261028_B_Qdmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261028_B_Qmh/Jobs/
-# sbatch -J B_Qmh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261028_B_Qmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261028_B_Qh/Jobs/
-# sbatch -J B_Qh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261028_B_Qh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261028_B_Qdg/Jobs/
-# sbatch -J B_Qdg -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261028_B_Qdg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_rats/20261028_B_Qdgh/Jobs/
-# sbatch -J B_Qdgh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_rats/20261028_B_Qdgh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261028_B_Qm/Jobs/
-# sbatch -J B_Qm -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261028_B_Qm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261028_B_Qdm/Jobs/
-# sbatch -J B_Qdm -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261028_B_Qdm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261028_B_Qdh/Jobs/
-# sbatch -J B_Qdh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261028_B_Qdh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261028_B_Qdmh/Jobs/
-# sbatch -J B_Qdmh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261028_B_Qdmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261028_B_Qmh/Jobs/
-# sbatch -J B_Qmh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261028_B_Qmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261028_B_Qh/Jobs/
-# sbatch -J B_Qh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261028_B_Qh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261028_B_Qdg/Jobs/
-# sbatch -J B_Qdg -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261028_B_Qdg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_unstr_cv_rats/20261028_B_Qdgh/Jobs/
-# sbatch -J B_Qdgh -t 3-00:00 --array=1-17 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_unstr_cv_rats/20261028_B_Qdgh
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_str_rats/20261115_B_Gduhl/Jobs/
+# sbatch -J B_Gduhl -t 14-00:00 --array=9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_str_rats/20261115_B_Gduhl
 
-
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261028_B_Qm/Jobs/
-# sbatch -J B_Qm -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261028_B_Qm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261028_B_Qdm/Jobs/
-# sbatch -J B_Qdm -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261028_B_Qdm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261028_B_Qdh/Jobs/
-# sbatch -J B_Qdh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261028_B_Qdh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261028_B_Qdmh/Jobs/
-# sbatch -J B_Qdmh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261028_B_Qdmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261028_B_Qmh/Jobs/
-# sbatch -J B_Qmh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261028_B_Qmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261028_B_Qh/Jobs/
-# sbatch -J B_Qh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261028_B_Qh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261028_B_Qdg/Jobs/
-# sbatch -J B_Qdg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261028_B_Qdg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261028_B_Qdgh/Jobs/
-# sbatch -J B_Qdgh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261028_B_Qdgh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261028_B_Qm/Jobs/
-# sbatch -J B_Qm -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261028_B_Qm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261028_B_Qdm/Jobs/
-# sbatch -J B_Qdm -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261028_B_Qdm
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261028_B_Qdh/Jobs/
-# sbatch -J B_Qdh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261028_B_Qdh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261028_B_Qdmh/Jobs/
-# sbatch -J B_Qdmh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261028_B_Qdmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261028_B_Qmh/Jobs/
-# sbatch -J B_Qmh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261028_B_Qmh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261028_B_Qh/Jobs/
-# sbatch -J B_Qh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261028_B_Qh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261028_B_Qdg/Jobs/
-# sbatch -J B_Qdg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261028_B_Qdg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261028_B_Qdgh/Jobs/
-# sbatch -J B_Qdgh -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261028_B_Qdgh
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261105_B_Qd/Jobs/
-# sbatch -J B_Qd -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261105_B_Qd
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261105_B_Qg/Jobs/
-# sbatch -J B_Qg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261105_B_Qg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261105_B_Qghl/Jobs/
-# sbatch -J B_Qghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261105_B_Qghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_rats/20261105_B_Qdhl/Jobs/
-# sbatch -J B_Qdhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_rats/20261105_B_Qdhl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261105_B_Qd/Jobs/
-# sbatch -J B_Qd -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261105_B_Qd
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261105_B_Qg/Jobs/
-# sbatch -J B_Qg -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261105_B_Qg
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261105_B_Qghl/Jobs/
-# sbatch -J B_Qghl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261105_B_Qghl
-# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261003_allblock_str_cv_rats/20261105_B_Qdhl/Jobs/
-# sbatch -J B_Qdhl -t 3-00:00 --array=1-9 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261003_allblock_str_cv_rats/20261105_B_Qdhl
+# cd /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/output/r_fits/20261114_allblock_unstr_rats/20261115_B_Gduhl/Jobs/
+# sbatch -J B_Gduhl -t 14-00:00 --array=11,12,14 /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rMAB_submit.sh 20261114_allblock_unstr_rats/20261115_B_Gduhl

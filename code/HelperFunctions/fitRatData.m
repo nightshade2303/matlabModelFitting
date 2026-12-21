@@ -37,7 +37,7 @@ if ~isfield(rFitParams,'max_trials')
 end
 
 subj = rFitParams.subjIndices(id);
-rng(1, 'twister');
+rng(2, 'twister');
 % n_subjects = numel(rFitParams.subjIndices);
 % weeks = 4:8;
 

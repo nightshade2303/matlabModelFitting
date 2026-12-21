@@ -16,7 +16,7 @@ addpath('./HelperFunctions/');
 
 %% make save folder
 
-savefolder = [char(datetime("now","Format","yyyyMMdd")), '_',  'modelRec',  '/'];
+savefolder = [char(datetime("now","Format","yyyyMMdd")), '_',  'modelRec_50_unstr',  '/'];
 savepath = [savedir, savefolder];
     
 if exist(savepath, 'dir') ~= 7
@@ -31,15 +31,15 @@ end
 %% Define simulation and recovery model sets
 
 n_reps = 100;
-rounds = [15];
+rounds = [50];
 n_blocks_per_sess = 2;
-n_trials_per_block = 150;
+n_trials_per_block =150;
 
 % Sim param set
 mySimParamSet = struct;
 mySimParamSet.rnd_seed = 1;
 mySimParamSet.linear_env = 1;
-mySimParamSet.n_rounds = 15;
+mySimParamSet.n_rounds = 50;
 % need all of the following for paramrec
 mySimParamSet.n_trials = n_blocks_per_sess*n_trials_per_block;
 mySimParamSet.n_trials_per_block = n_trials_per_block;
@@ -61,7 +61,12 @@ myFitParamSet.iters = 5;
 myFitParamSet.linear_env = 1;
 myFitParamSet.rnd_flag = 0;
 
-modelList = ["Qdghl", "Qdhl", "Qghl", "Qdgh", "Qdg", "Q", "Qd", "Qdh", "Qh", "Bduhl", "Gduhl", "Ighl"];
+modelList = ["Qdghl", "Bduhl", "Gduhl", "Ighl"];
+% fit models too slow for one job of n_reps: one array task per rep (rParamRecRep_submit.sh),
+% then combine with mergeParamRecReps
+splitFitModels = ["Gduhl"];
+splitNames = {}; % pairs to merge once their tasks finish
+% modelList = ["Q", "Qd", "Qdh", "Qdhl", "Qdghl"];
 % modelList = ["Qdghl"];
 cmds = {}; % sbatch commands, written to <savepath>/submit_jobs_rec.sh at the end
 for simModel = modelList
@@ -85,11 +90,22 @@ for simModel = modelList
         rounds_str = sprintf('%u,',rounds); rounds_str = rounds_str(1:end-1);
         recName = ['sim-', char(simModel), '_fit-' char(recModel)];
 
-        % format sbatch command
-        cmd = sprintf('sbatch -J %s_%s -t 3-00:00 --array=%s ../../rParamRec_submit.sh %s %s', ...
-            char(simModel),char(recModel),rounds_str,savefolder(1:end-1),recName);
-        disp(cmd);
-        cmds{end+1} = cmd; %#ok<SAGROW>
+        % format sbatch command(s)
+        if ismember(recModel, splitFitModels)
+            % one array task per rep, one command per n_rounds
+            for n_rounds = rounds
+                cmd = sprintf('sbatch -J %s_%s_%u -t 2-00:00 --array=1-%u ../../rParamRecRep_submit.sh %s %s_%u', ...
+                    char(simModel),char(recModel),n_rounds,n_reps,savefolder(1:end-1),recName,n_rounds);
+                disp(cmd);
+                cmds{end+1} = cmd; %#ok<SAGROW>
+                splitNames{end+1} = sprintf('%s_%u', recName, n_rounds); %#ok<SAGROW>
+            end
+        else
+            cmd = sprintf('sbatch -J %s_%s -t 3-00:00 --array=%s ../../rParamRec_submit.sh %s %s', ...
+                char(simModel),char(recModel),rounds_str,savefolder(1:end-1),recName);
+            disp(cmd);
+            cmds{end+1} = cmd; %#ok<SAGROW>
+        end
 
         for n_rounds = rounds
             simParamSet.n_rounds = n_rounds;
@@ -114,6 +130,10 @@ fprintf(fid, 'cd %sJobs/\n', savepath);
 fprintf(fid, '%s\n', cmds{:});
 fclose(fid);
 fprintf('Submit with: bash %ssubmit_jobs_rec.sh\n', savepath);
+if ~isempty(splitNames)
+    fprintf('When the per-rep tasks (%d pairs) finish, combine them with:\n  mergeParamRecReps(''%s'')\n', ...
+        numel(splitNames), savepath(1:end-1));
+end
 
 
 
