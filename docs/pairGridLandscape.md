@@ -184,6 +184,33 @@ xlabel(S.param_names(pB)); ylabel(S.param_names(pA));
 title(sprintf('unstr: mean reward (median params %.3f)', S.median_ref.mean_reward));
 ```
 
+## PC designs (`pc`, `pcpair`, `pc3`)
+
+These designs build grids in the principal-component space of the rat fits instead of over the raw parameters.
+
+- The PCA uses the Qdghl free parameters that vary across fits (q0 is left out), z-scored, with ub and sb pooled.
+- `pc_source` chooses the fits in the PCA:
+  - `'expert+weekly'` (default): the expert fits of the `expertRats` rats plus all weekly fits in `weekly_dirs`, one row per fit. Run folders get `_ew` in the name.
+  - `'expert'`: the expert fits only.
+- Each PC spans ±`pc_nsd` SD of its scores (default 3). The PCs that are not varied stay at 0, which puts the parameters at the pooled mean.
+- `pcScoresToParams` maps scores back to parameters and clips them to the model bounds. The setup prints where each parameter starts to clip and what fraction of each grid is clipped.
+
+| design | grid | default split | run folder / job prefix |
+|---|---|---|---|
+| `'pc'` | each PC in `pc_list` alone, 1000 points | 10 tasks per PC, 100 sets per task | `pcSweep` / `pc` |
+| `'pcpair'` | each pair in `pc_pairs` (default `[1 2; 1 3; 2 3]`), 100 × 100 | 100 tasks per pair, 100 sets per task | `pcGrid` / `pg2` |
+| `'pc3'` | each triple in `pc_triples` (default `[1 2 3]`), 50 × 50 × 50 | 500 tasks per triple, 250 sets per task (about 31 min) | `pcGrid3` / `pg3` |
+
+PC designs use 1000 sessions per set by default. Example setup: `design = 'pc3'; setupPairGrid`.
+
+For `'pc3'`, a chunk is a contiguous block of `n_grid^3/n_chunks` linear indices of the cube, with the first PC changing fastest. Its `grid_idx` has 3 columns.
+
+Summaries are named `pcSweep_<env>_summary.mat`, `pcGrid_<env>_summary.mat` or `pcGrid3_<env>_summary.mat`. Besides the usual fields they contain:
+- `S.pc`: the PCA, with `coeff`, `mu`, `sd`, `latent`, and the scores, source and week of every fit;
+- `S.clipped`: 1 where a parameter was clipped. It has the same size as `mean_reward`, which is n_triples × 50 × 50 × 50 for `'pc3'`.
+
+`pairs` and `grids` index PCs, not parameters. `S.grids(k, i)` is the score of PC k, and `S.grids(k, i) / sqrt(S.pc.latent(k))` gives it in SD units.
+
 ## Notes
 
 - All grid points in one environment use the same 100 sessions, and the random number generator is reset to `sim_seed` before every combination. Differences in reward across the grid therefore come from the parameters, not from simulation noise.

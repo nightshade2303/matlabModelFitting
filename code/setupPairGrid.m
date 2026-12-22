@@ -12,15 +12,18 @@
 % grid point is simulated on the same n_rounds sessions (common random
 % numbers) in each environment.
 %
-% PC designs: grids in the PC space of the expert fits (ub + sb pooled,
-% expertRats only, free params that vary across rats, z-scored; the same
-% PCA as paramCorrelations.m). Each PC spans +/- pc_nsd SD of the rats'
-% scores; the PCs not varied stay at 0, i.e. params at the expert means.
+% PC designs: grids in the PC space of the rat fits (ub + sb pooled, free
+% params that vary across fits, z-scored). pc_source sets the fits in the
+% PCA: 'expert' = expert fits of expertRats only (the same PCA as
+% paramCorrelations.m); 'expert+weekly' = those plus the weekly fits in
+% weekly_dirs (each fit one row). Each PC spans +/- pc_nsd SD of the
+% scores; the PCs not varied stay at 0, i.e. params at the pooled means.
 % Params are mapped back with pcScoresToParams and clipped to the model
 % bounds (the setup prints where clipping starts).
 % design = 'pc':     every PC in pc_list on its own, n_grid linear values.
 % design = 'pcpair': every PC pair in pc_pairs on an n_grid x n_grid grid.
-% For these designs "pair" k in pairs is PC k (or PC pair k), not a param.
+% design = 'pc3':    every PC triple in pc_triples on an n_grid^3 cube.
+% For these designs "pair" k in pairs is PC k (or PC pair/triple k), not a param.
 %
 % This script computes the ranges, the grids and the sessions, saves them to
 % <run folder>/setup.mat and writes <run folder>/submit_pairGrid.sh. Then:
@@ -33,6 +36,8 @@
 % 'single': n_grid/n_chunks values of the one param). One array task
 % simulates one strip (runPairGridChunk): task id -> pair = ceil(id/n_chunks),
 % chunk = mod(id-1, n_chunks)+1. For 'single', "pair" k is the k-th free param.
+% For 'pc3' a chunk is instead a contiguous block of n_grid^3/n_chunks linear
+% indices of the cube (first PC fastest).
 
 %% paths
 
@@ -70,12 +75,16 @@ pct = [5 95];                   % percentiles that set each param's range (range
 if ~exist('range_mode', 'var'), range_mode = 'bounds'; end  % 'bounds' = full model bounds, 'pct' = rat pct(1)-pct(2) percentiles
 if ~exist('design', 'var'),     design     = 'pair';   end  % 'pair' = all pairs on n_grid x n_grid; 'single' = one param at a time
                                                             % 'pc' = one PC at a time; 'pcpair' = PC pairs on n_grid x n_grid
-is_pc = ismember(design, {'pc', 'pcpair'});
+                                                            % 'pc3' = PC triples on an n_grid^3 cube
+is_pc = ismember(design, {'pc', 'pcpair', 'pc3'});
 
 % PC designs (set before running to override)
 if ~exist('pc_list', 'var'),  pc_list  = 1:7;               end  % PCs swept on their own ('pc')
 if ~exist('pc_pairs', 'var'), pc_pairs = [1 2; 1 3; 2 3];   end  % PC pairs on a 2D grid ('pcpair')
+if ~exist('pc_triples', 'var'), pc_triples = [1 2 3];       end  % PC triples on a 3D grid ('pc3')
 if ~exist('pc_nsd', 'var'),   pc_nsd   = 3;                 end  % each PC spans +/- pc_nsd SD of the rat scores
+if ~exist('pc_source', 'var'), pc_source = 'expert+weekly'; end  % fits in the PCA: 'expert' or 'expert+weekly'
+assert(ismember(pc_source, {'expert', 'expert+weekly'}), 'pc_source must be ''expert'' or ''expert+weekly''');
 expected_n_expert = [14 9];     % expert rats per cohort (ub, sb) after the expertRats filter
 
 % grid
@@ -92,11 +101,15 @@ switch design
     case 'pcpair'
         n_grid   = 100;         % values per PC
         if ~exist('n_chunks', 'var'), n_chunks = 100; end % one row = 100 sets per task (~11 min at 1000 sessions)
+    case 'pc3'
+        n_grid   = 50;          % values per PC (50^3 = 125000 sets per triple)
+        if ~exist('n_chunks', 'var'), n_chunks = 500; end % 250 sets per task (~31 min at 1000 sessions)
     otherwise
-        error('design must be ''pair'', ''single'', ''pc'' or ''pcpair''');
+        error('design must be ''pair'', ''single'', ''pc'', ''pcpair'' or ''pc3''');
 end
 if is_pc
     range_mode = sprintf('pc%gsd', pc_nsd);   % PC scores, +/- pc_nsd SD (also in the run folder name)
+    if strcmp(pc_source, 'expert+weekly'), range_mode = [range_mode '_ew']; end
 else
     assert(ismember(range_mode, {'bounds', 'pct'}), 'range_mode must be ''bounds'' or ''pct''');
 end
@@ -119,7 +132,11 @@ sim_seed  = 2;                  % seed for the simulations (reset before every c
 max_concurrent = 100;           % array throttle (%N)
 submit_script  = [codedir 'rPairGrid_submit.sh'];
 
-assert(mod(n_grid, n_chunks) == 0, 'n_grid must be a multiple of n_chunks');
+if strcmp(design, 'pc3')
+    assert(mod(n_grid^3, n_chunks) == 0, 'n_grid^3 must be a multiple of n_chunks');
+else
+    assert(mod(n_grid, n_chunks) == 0, 'n_grid must be a multiple of n_chunks');
+end
 
 %% run folder
 
@@ -255,10 +272,26 @@ fprintf('Expert fits in the PCA: %s\n', strjoin(compose('%s %d', string(cohort_n
 assert(isequal(n_expert, expected_n_expert), 'expected %s expert rats per cohort, got %s', ...
     mat2str(expected_n_expert), mat2str(n_expert));
 
-% PCA params: free params that vary across the rats, without q0
-varies = std(e_all(:, free_params), 0, 1) > 0;
+% fits in the PCA: expert rows first, then (expert+weekly) the weekly fits
+n_e = height(e_info);
+if strcmp(pc_source, 'expert+weekly')
+    A_all    = [e_all; fit_params];
+    a_rat    = [e_info.rat; fits_used.rat];
+    a_cohort = [e_info.cohort; fits_used.cohort];
+    a_source = [repmat("expert", n_e, 1); repmat("weekly", height(fits_used), 1)];
+    a_week   = [NaN(n_e, 1); fits_used.group];
+else
+    A_all    = e_all;
+    a_rat    = e_info.rat;
+    a_cohort = e_info.cohort;
+    a_source = repmat("expert", n_e, 1);
+    a_week   = NaN(n_e, 1);
+end
+
+% PCA params: free params that vary across the fits, without q0
+varies = std(A_all(:, free_params), 0, 1) > 0;
 pc_param_idx = free_params(varies & ~strcmpi(param_names(free_params), 'q0'));
-P = e_all(:, pc_param_idx);
+P = A_all(:, pc_param_idx);
 [pc_coeff, pc_score, pc_latent, ~, pc_explained] = pca(zscore(P));
 n_pc = size(pc_coeff, 2);
 
@@ -268,27 +301,32 @@ pc.param_names  = param_names(pc_param_idx);
 pc.mu           = mean(P, 1);              % z-scoring, as zscore()
 pc.sd           = std(P, 0, 1);
 pc.coeff        = pc_coeff;                % params x PCs
-pc.score        = pc_score;                % rats x PCs
+pc.score        = pc_score;                % fits x PCs (rows as rats/source/week)
 pc.latent       = pc_latent;               % score variance per PC
 pc.explained    = pc_explained;
 pc.nsd          = pc_nsd;
-pc.rats         = e_info.rat;
-pc.cohort       = e_info.cohort;           % index into cohort_names
+pc.source_mode  = pc_source;               % 'expert' or 'expert+weekly'
+pc.rats         = a_rat;
+pc.cohort       = a_cohort;                % index into cohort_names
+pc.source       = a_source;                % "expert" or "weekly" per row
+pc.week         = a_week;                  % week of a weekly fit, NaN for expert
 pc.cohort_names = cohort_names;
 pc.dirs         = expert_dirs;
+if strcmp(pc_source, 'expert+weekly'), pc.dirs = [expert_dirs weekly_dirs]; end
 
-% PCA params at their expert mean (all scores 0); other free params (none
-% for Qdghl) at their expert mean; fixed params at their model value
+% PCA params at their pooled mean (all scores 0); other free params (none
+% for Qdghl) at their pooled mean; fixed params at their model value
 fixed = model_bnds(1, :);
 fixed(pc_param_idx) = pc.mu;
 other = setdiff(free_params, pc_param_idx);
-fixed(other) = mean(e_all(:, other), 1);
+fixed(other) = mean(A_all(:, other), 1);
 % PCA params keep the model bounds, so computeFitnessLandscape treats them
 % as free; the rest are fixed (lb == ub)
 range_bnds = repmat(fixed, 2, 1);
 range_bnds(:, pc_param_idx) = model_bnds(:, pc_param_idx);
 
-fprintf('\nPCA of %d expert rats, %d params (z-scored)\n', size(P, 1), numel(pc_param_idx));
+fprintf('\nPCA of %d fits (%d expert, %d weekly), %d params (z-scored)\n', size(P, 1), ...
+    sum(a_source == "expert"), sum(a_source == "weekly"), numel(pc_param_idx));
 fprintf('%-11s %9s %9s%s\n', 'param', 'mean', 'sd', sprintf('%8s', "PC" + (1:n_pc)));
 for j = 1 : numel(pc_param_idx)
     fprintf('%-11s %9.4f %9.4f%s\n', pc.param_names(j), pc.mu(j), pc.sd(j), sprintf('%8.3f', pc_coeff(j, :)));
@@ -296,7 +334,7 @@ end
 fprintf('%-31s%s\n', 'variance explained (%)', sprintf('%8.1f', pc_explained));
 fprintf('%-31s%s\n', 'score SD', sprintf('%8.3f', sqrt(pc_latent)));
 if ~isempty(other)
-    fprintf('Free params outside the PCA, held at the expert mean: %s\n', strjoin(param_names(other), ', '));
+    fprintf('Free params outside the PCA, held at the pooled mean: %s\n', strjoin(param_names(other), ', '));
 end
 
 % grids: rows = PCs, each +/- pc_nsd SD of its scores
@@ -306,6 +344,10 @@ for k = 1 : n_pc
 end
 if strcmp(design, 'pc')
     pairs = pc_list(:);                                        % n_pcs x 1 PC indices
+elseif strcmp(design, 'pc3')
+    pairs = pc_triples;                                        % n_triples x 3 PC indices
+    assert(size(pairs, 2) == 3 && all(arrayfun(@(r) numel(unique(pairs(r,:))) == 3, 1:size(pairs,1))), ...
+        'pc_triples must be n x 3 with three different PCs per row');
 else
     pairs = pc_pairs;                                          % n_pairs x 2 PC indices
     assert(size(pairs, 2) == 2 && all(pairs(:,1) ~= pairs(:,2)), 'pc_pairs must be n x 2 with two different PCs per row');
@@ -356,14 +398,34 @@ if n_dim == 2
             100*pc.clip_frac_2d(q), n_grid, n_grid);
     end
 end
+pc.clip_frac_3d = NaN(n_pairs, 1);                             % fraction of each 3D cube clipped
+if n_dim == 3
+    [IA, IB, IC] = ndgrid(1:n_grid, 1:n_grid, 1:n_grid);
+    for q = 1 : n_pairs
+        sc = zeros(numel(IA), n_pc);
+        sc(:, pairs(q,1)) = grids(pairs(q,1), IA(:))';
+        sc(:, pairs(q,2)) = grids(pairs(q,2), IB(:))';
+        sc(:, pairs(q,3)) = grids(pairs(q,3), IC(:))';
+        [~, clp] = pcScoresToParams(sc, pc, fixed, model_bnds);
+        pc.clip_frac_3d(q) = mean(clp);
+        fprintf('PC%d x PC%d x PC%d: %.1f%% of the %d^3 cube clipped\n', pairs(q,1), pairs(q,2), ...
+            pairs(q,3), 100*pc.clip_frac_3d(q), n_grid);
+    end
+    clear IA IB IC sc clp
+end
 
 fprintf('\nrange_mode %s, design %s\n', range_mode, design);
-if n_dim == 2, unit_name = 'PC pairs'; else, unit_name = 'PCs'; end
+switch n_dim
+    case 1, unit_name = 'PCs';
+    case 2, unit_name = 'PC pairs';
+    case 3, unit_name = 'PC triples';
+end
 fprintf('%d %s x %s grid = %d combinations per env; %d tasks per env\n', n_pairs, ...
     unit_name, strjoin(repmat({num2str(n_grid)}, 1, n_dim), ' x '), n_pairs*n_grid^n_dim, n_tasks);
 
-% where the expert rats sit on the PCs used
-z_sd = pc_score(:, pcs_used) ./ sqrt(pc_latent(pcs_used))';
+% where the expert rats (rows 1..n_e of pc_score) sit on the PCs used
+z_all = pc_score ./ sqrt(pc_latent)';
+z_sd  = z_all(1:n_e, pcs_used);
 fprintf('\nExpert rats, PC scores in SD units (* = outside +/- %g SD):\n', pc_nsd);
 fprintf('%-11s %-3s%s\n', 'rat', '', sprintf('%9s', "PC" + pcs_used));
 for r = 1 : height(e_info)
@@ -374,7 +436,12 @@ for r = 1 : height(e_info)
     end
     fprintf('%-11s %-3s%s\n', e_info.rat(r), cohort_names{e_info.cohort(r)}, s);
 end
-expert = struct('params', e_all, 'info', e_info, 'pc_score_sd', pc_score ./ sqrt(pc_latent)', 'dirs', {expert_dirs});
+if strcmp(pc_source, 'expert+weekly')
+    zw = z_all(n_e+1:end, pcs_used);
+    fprintf('Weekly fits: %d/%d outside +/- %g SD on a PC used; max |score| %s SD\n', ...
+        sum(any(abs(zw) > pc_nsd, 2)), size(zw, 1), pc_nsd, mat2str(max(abs(zw), [], 1), 3));
+end
+expert = struct('params', e_all, 'info', e_info, 'pc_score_sd', z_all(1:n_e, :), 'dirs', {expert_dirs});
 end
 
 %% sessions and base simulation settings per environment

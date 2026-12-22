@@ -9,19 +9,22 @@ function S = mergePairGrid(runDir, env)
 %   sem_reward   n_pairs x n_grid x n_grid, SEM over sessions
 %                (dims 2 and 3 index the grids of pairs(:,1) and pairs(:,2))
 %                For design 'single' both are n_params x n_grid (row k = param pairs(k)).
+%                For design 'pc3' both are n_triples x n_grid x n_grid x n_grid
+%                (dims 2-4 index the grids of pairs(:,1), pairs(:,2), pairs(:,3)).
 %   design, range_mode  copied from setup.mat ('pair'/'pct' for older runs)
 %   pairs, grids, fixed, param_names, free_params, pct, range_bnds
 %   median_ref   reward of the median param set alone in this env
 %   max_reward, chance_reward  expected reward of always picking the best arm /
 %                picking at random, averaged over sessions
 %   missing_tasks  task IDs with no (or unreadable) chunk file
-%   PC designs ('pc', 'pcpair'; saved as pcSweep_<env>_summary.mat /
-%   pcGrid_<env>_summary.mat): pairs and grids index PCs, plus
+%   PC designs ('pc', 'pcpair', 'pc3'; saved as pcSweep_<env>_summary.mat /
+%   pcGrid_<env>_summary.mat / pcGrid3_<env>_summary.mat): pairs and grids index PCs, plus
 %   pc           PC space from setup.mat (coeff, mu, sd, latent, rat scores, ...)
 %   clipped      same size as mean_reward, 1 where a param was clipped
 % Per-session rewards stay in the chunk files. Missing cells are NaN; the
 % resubmit command for the missing tasks is printed.
 
+addpath(fullfile(fileparts(mfilename('fullpath')), 'HelperFunctions'));
 T = load(fullfile(runDir, 'setup.mat'), 'pairs', 'grids', 'fixed', 'param_names', ...
     'free_params', 'pct', 'range_bnds', 'n_grid', 'n_chunks', 'n_pairs', 'n_tasks', ...
     'simParamSets', 'median_ref');
@@ -31,8 +34,8 @@ if isfield(V, 'design'),     design = V.design;         else, design = 'pair'; e
 if isfield(V, 'range_mode'), range_mode = V.range_mode; else, range_mode = 'pct'; end
 is_pc = isfield(V, 'pc') && ~isempty(V.pc);
 n_grid = T.n_grid;
-n_rows = n_grid / T.n_chunks;
-n_dim  = size(T.pairs, 2);                                     % 2 = pair grid, 1 = 1D sweep
+n_dim  = size(T.pairs, 2);                                     % 3 = cube, 2 = pair grid, 1 = 1D sweep
+n_exp  = n_grid^n_dim / T.n_chunks;                            % sets per chunk
 [run_tag, job_prefix] = gridRunTag(design);
 grid_sz = repmat(n_grid, 1, n_dim);
 
@@ -54,7 +57,6 @@ for id = 1 : T.n_tasks
         else
             C = load(f, 'sess_reward', 'grid_idx');
         end
-        n_exp = n_rows * n_grid^(n_dim-1);
         assert(size(C.sess_reward, 1) == n_exp && isequal(size(C.grid_idx), [n_exp n_dim]));
     catch err
         warning('could not read %s (%s)', f, err.message);
@@ -68,15 +70,14 @@ for id = 1 : T.n_tasks
         sem_reward(pair, C.grid_idx)  = s_c;
         if is_pc, clipped(pair, C.grid_idx) = C.clipped; end
     else
-        lin = sub2ind([n_grid n_grid], C.grid_idx(:,1), C.grid_idx(:,2));
-        m = NaN(n_grid, n_grid, 'single'); s = m; k = m;
-        m(:) = mean_reward(pair, :, :);  s(:) = sem_reward(pair, :, :);  k(:) = clipped(pair, :, :);
-        m(lin) = m_c;
-        s(lin) = s_c;
-        if is_pc, k(lin) = C.clipped; end
-        mean_reward(pair, :, :) = reshape(m, [1 n_grid n_grid]);
-        sem_reward(pair, :, :)  = reshape(s, [1 n_grid n_grid]);
-        clipped(pair, :, :)     = reshape(k, [1 n_grid n_grid]);
+        % 2D or 3D: linear index within the pair's grid, then index into
+        % the pair's slab (pair is dim 1 of the arrays)
+        sub = num2cell(C.grid_idx, 1);
+        lin = sub2ind(grid_sz, sub{:});
+        flat = (lin - 1) * T.n_pairs + pair;
+        mean_reward(flat) = m_c;
+        sem_reward(flat)  = s_c;
+        if is_pc, clipped(flat) = C.clipped; end
     end
 end
 
