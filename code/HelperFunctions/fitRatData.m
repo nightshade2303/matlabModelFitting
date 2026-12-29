@@ -13,11 +13,11 @@ if ~isfield(rFitParams,'crossval')
 end
 
 if ~isfield(rFitParams,'fitType')
-    rFitParams.fitType = 'expert'; % 'expert' (days > 30) or 'daywise' (groups of days)
+    rFitParams.fitType = 'expert'; % 'expert' (days > 30), 'daywise' (groups of days) or 'splithalf'
 end
 
 switch rFitParams.fitType
-    case 'expert'
+    case {'expert', 'splithalf'}
         def_atleast = 300; % min session length
         def_max = 300;     % fit sessions up to this trial
     case 'daywise'
@@ -56,11 +56,12 @@ rng(1, 'twister');
 % end
 
 % expert: all days > 30 fit together; daywise: each group of training days fit together
+% splithalf: the expert sessions split into two interleaved halves, fit separately
 % sessions with atleast_trials, fit up to max_trials
 atleast_trials = rFitParams.atleast_trials;
 trials = 1:min(rFitParams.max_trials, size(rMABpre(subj).choices, 2));
 switch rFitParams.fitType
-    case 'expert'
+    case {'expert', 'splithalf'}
         day_groups = {unique(rMABpre(subj).dayOfTraining(rMABpre(subj).dayOfTraining > 30))'};
     case 'daywise'
         day_groups = rFitParams.dayGroups;
@@ -80,8 +81,34 @@ for g = 1 : n_groups
     end
     sess_idx = sess_idx(~nan_sess);
 
+    % optional cap: random subset of max_sessions valid sessions. Own random
+    % stream, so the subset depends only on sess_seed and the rat's sessions
+    % (same for every model) and the global stream (optimizer) is untouched
+    if isfield(rFitParams, 'max_sessions') && numel(sess_idx) > rFitParams.max_sessions
+        n_valid = numel(sess_idx);
+        rs = RandStream('mt19937ar', 'Seed', rFitParams.sess_seed);
+        sess_idx = sess_idx(sort(randperm(rs, n_valid, rFitParams.max_sessions)));
+        disp(['Group ' num2str(g) ': using ' num2str(numel(sess_idx)) ' of ' num2str(n_valid) ' sessions (seed ' num2str(rFitParams.sess_seed) ')']);
+    end
+
     rounds{g} = sess_idx;
     sess_per_day{g} = sum(rMABpre(subj).dayOfTraining(sess_idx) == day_groups{g}(:)', 1);
+end
+
+% splithalf: sort the kept expert sessions by day (then row), and split by
+% position in that list: 1st, 3rd, 5th, ... -> half A; 2nd, 4th, ... -> half B
+if strcmp(rFitParams.fitType, 'splithalf')
+    sess_idx = rounds{1}(:);
+    [~, order] = sortrows([reshape(rMABpre(subj).dayOfTraining(sess_idx), [], 1), sess_idx]);
+    sess_idx = sess_idx(order);
+    rounds = {sess_idx(1:2:end), sess_idx(2:2:end)};
+    day_groups = [day_groups, day_groups];
+    n_groups = 2;
+    sess_per_day = cell(1, n_groups);
+    for g = 1 : n_groups
+        sess_per_day{g} = sum(rMABpre(subj).dayOfTraining(rounds{g}) == day_groups{g}(:)', 1);
+    end
+    disp(['Split half: ' num2str(numel(rounds{1})) ' + ' num2str(numel(rounds{2})) ' sessions']);
 end
 
 % to fit all blocks, all trials
@@ -149,6 +176,7 @@ rFitResult.sessPerDay = sess_per_day; % sessions fit per day, aligned with dayGr
 rFitResult.nSess = cellfun(@numel, rounds); % sessions fit per group
 rFitResult.sessIdx = rounds;
 rFitResult.ratName = rMABpre(subj).ratName;
+rFitResult.splitHalf = strcmp(rFitParams.fitType, 'splithalf'); % groups 1/2 = halves A/B
 % rFitResult.sess = rMABall(subj).session; % field does not exist
 switch rFitParams.crossval  
     case 'none'

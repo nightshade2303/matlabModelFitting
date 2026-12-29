@@ -17,7 +17,9 @@
 % PCA: 'expert' = expert fits of expertRats only (the same PCA as
 % paramCorrelations.m); 'expert+weekly' = those plus the weekly fits in
 % weekly_dirs (each fit one row). Each PC spans +/- pc_nsd SD of the
-% scores; the PCs not varied stay at 0, i.e. params at the pooled means.
+% scores, or, with pc_range set, a fixed range in PC-score units (one common
+% width, a centre per PC; run folder 'pcw<width>'); the PCs not varied stay
+% at 0, i.e. params at the pooled means.
 % Params are mapped back with pcScoresToParams and clipped to the model
 % bounds (the setup prints where clipping starts).
 % design = 'pc':     every PC in pc_list on its own, n_grid linear values.
@@ -84,6 +86,11 @@ if ~exist('pc_pairs', 'var'), pc_pairs = [1 2; 1 3; 2 3];   end  % PC pairs on a
 if ~exist('pc_triples', 'var'), pc_triples = [1 2 3];       end  % PC triples on a 3D grid ('pc3')
 if ~exist('pc_nsd', 'var'),   pc_nsd   = 3;                 end  % each PC spans +/- pc_nsd SD of the rat scores
 if ~exist('pc_source', 'var'), pc_source = 'expert+weekly'; end  % fits in the PCA: 'expert' or 'expert+weekly'
+if ~exist('pc_range', 'var'),  pc_range = [];               end  % fixed grid range in PC-score units instead of
+                                                                 % +/- pc_nsd SD: n_pc x 2 [lo hi], one row per PC
+                                                                 % (NaN rows for PCs not gridded); the PCs gridded
+                                                                 % must share one width (range_mode 'pcw<width>')
+                                                                 % [] = +/- pc_nsd SD of each PC's scores
 assert(ismember(pc_source, {'expert', 'expert+weekly'}), 'pc_source must be ''expert'' or ''expert+weekly''');
 expected_n_expert = [14 9];     % expert rats per cohort (ub, sb) after the expertRats filter
 
@@ -107,7 +114,16 @@ switch design
     otherwise
         error('design must be ''pair'', ''single'', ''pc'', ''pcpair'' or ''pc3''');
 end
-if is_pc
+if is_pc && ~isempty(pc_range)
+    % fixed score box: one common width over the PCs given (checked against the PCs used below)
+    assert(size(pc_range, 2) == 2, 'pc_range must be n_pc x 2 [lo hi] in PC-score units');
+    rr = all(isfinite(pc_range), 2);
+    assert(any(rr) && all(pc_range(rr, 2) > pc_range(rr, 1)), 'pc_range needs at least one row with lo < hi');
+    pc_w = pc_range(rr, 2) - pc_range(rr, 1);
+    assert(max(pc_w) - min(pc_w) < 1e-9, 'pc_range rows must share one width (got %s)', mat2str(pc_w', 4));
+    range_mode = sprintf('pcw%g', pc_w(1));   % PC scores, fixed box of this width (also in the run folder name)
+    if strcmp(pc_source, 'expert+weekly'), range_mode = [range_mode '_ew']; end
+elseif is_pc
     range_mode = sprintf('pc%gsd', pc_nsd);   % PC scores, +/- pc_nsd SD (also in the run folder name)
     if strcmp(pc_source, 'expert+weekly'), range_mode = [range_mode '_ew']; end
 else
@@ -337,11 +353,18 @@ if ~isempty(other)
     fprintf('Free params outside the PCA, held at the pooled mean: %s\n', strjoin(param_names(other), ', '));
 end
 
-% grids: rows = PCs, each +/- pc_nsd SD of its scores
+% grids: rows = PCs, each +/- pc_nsd SD of its scores, or the fixed score
+% range of pc_range where given
 grids = NaN(n_pc, n_grid);
 for k = 1 : n_pc
-    grids(k, :) = linspace(-pc_nsd, pc_nsd, n_grid) * sqrt(pc_latent(k));
+    if ~isempty(pc_range) && k <= size(pc_range, 1) && all(isfinite(pc_range(k, :)))
+        grids(k, :) = linspace(pc_range(k, 1), pc_range(k, 2), n_grid);
+    else
+        grids(k, :) = linspace(-pc_nsd, pc_nsd, n_grid) * sqrt(pc_latent(k));
+    end
 end
+pc.range = grids(:, [1 end]);              % grid limits per PC (score units)
+if ~isempty(pc_range), pc.nsd = NaN; end   % no SD range: the grid is a fixed score box
 if strcmp(design, 'pc')
     pairs = pc_list(:);                                        % n_pcs x 1 PC indices
 elseif strcmp(design, 'pc3')
@@ -353,6 +376,11 @@ else
     assert(size(pairs, 2) == 2 && all(pairs(:,1) ~= pairs(:,2)), 'pc_pairs must be n x 2 with two different PCs per row');
 end
 assert(all(pairs(:) >= 1 & pairs(:) <= n_pc & pairs(:) == round(pairs(:))), 'PCs must be integers in 1..%d', n_pc);
+if ~isempty(pc_range)
+    pcs_g = unique(pairs(:))';
+    assert(size(pc_range, 1) >= max(pcs_g) && all(isfinite(pc_range(pcs_g, :)), 'all'), ...
+        'pc_range must give [lo hi] for every PC gridded (%s)', mat2str(pcs_g));
+end
 n_pairs = size(pairs, 1);
 n_tasks = n_pairs * n_chunks;
 n_dim   = size(pairs, 2);
@@ -360,11 +388,11 @@ n_dim   = size(pairs, 2);
 % clipping to the model bounds: along each PC used (other PCs at 0), the SD
 % at which each param first leaves its bounds, below / above 0
 pcs_used = unique(pairs(:))';
-t_sd = linspace(-pc_nsd, pc_nsd, n_grid)';                     % grid in SD units
 onset = strings(numel(pc_param_idx), numel(pcs_used));
 pc.clip_frac_1d = NaN(1, n_pc);                                % fraction of the 1D line clipped
 for a = 1 : numel(pcs_used)
     k = pcs_used(a);
+    t_sd = grids(k, :)' / sqrt(pc_latent(k));                  % this PC's grid in SD units
     sc = zeros(n_grid, n_pc);
     sc(:, k) = grids(k, :)';
     [~, clp, raw] = pcScoresToParams(sc, pc, fixed, model_bnds);
@@ -379,7 +407,10 @@ for a = 1 : numel(pcs_used)
         onset(j, a) = s_lo + " / " + s_hi;
     end
 end
-fprintf('\nClipping along each PC (others at 0): SD where each param leaves its bounds, below / above 0 (- = within +/- %g SD)\n', pc_nsd);
+fprintf('\nGrid per PC: %s\n', strjoin(compose('PC%d [%+.2f, %+.2f] (%+.2f to %+.2f SD)', [pcs_used; ...
+    grids(pcs_used, 1)'; grids(pcs_used, end)'; grids(pcs_used, 1)' ./ sqrt(pc_latent(pcs_used))'; ...
+    grids(pcs_used, end)' ./ sqrt(pc_latent(pcs_used))']'), ', '));
+fprintf('Clipping along each PC (others at 0): SD where each param leaves its bounds, below / above 0 (- = within the grid)\n');
 fprintf('%-11s%s\n', 'param', sprintf('%16s', "PC" + pcs_used));
 for j = 1 : numel(pc_param_idx)
     fprintf('%-11s%s\n', pc.param_names(j), sprintf('%16s', onset(j, :)));
@@ -423,24 +454,48 @@ end
 fprintf('%d %s x %s grid = %d combinations per env; %d tasks per env\n', n_pairs, ...
     unit_name, strjoin(repmat({num2str(n_grid)}, 1, n_dim), ' x '), n_pairs*n_grid^n_dim, n_tasks);
 
-% where the expert rats (rows 1..n_e of pc_score) sit on the PCs used
+% corners of each grid: params are linear in the scores, so if every corner
+% is within the model bounds, no point of the grid is clipped
+corners = dec2bin(0 : 2^n_dim - 1) - '0' + 1;                 % 2^n_dim x n_dim, 1 = lo, 2 = hi
+for q = 1 : n_pairs
+    sc = zeros(size(corners, 1), n_pc);
+    for d = 1 : n_dim
+        lims = grids(pairs(q,d), [1 end]);
+        sc(:, pairs(q,d)) = lims(corners(:, d))';
+    end
+    [~, clp_c] = pcScoresToParams(sc, pc, fixed, model_bnds);
+    fprintf('%s: %d/%d grid corners within the model bounds\n', strjoin("PC" + pairs(q,:), ' x '), ...
+        nnz(~clp_c), size(corners, 1));
+end
+
+% where the expert rats (rows 1..n_e of pc_score) sit on the PCs used;
+% outside = beyond the grid limits of that PC (for +/- pc_nsd SD grids, |SD| > pc_nsd)
 z_all = pc_score ./ sqrt(pc_latent)';
 z_sd  = z_all(1:n_e, pcs_used);
-fprintf('\nExpert rats, PC scores in SD units (* = outside +/- %g SD):\n', pc_nsd);
+g_lo = grids(pcs_used, 1)'; g_hi = grids(pcs_used, end)';
+outGrid = @(S) S < g_lo | S > g_hi;                            % fits x PCs used, in score units
+e_out = outGrid(pc_score(1:n_e, pcs_used));
+fprintf('\nExpert rats, PC scores in SD units (* = outside the grid):\n');
 fprintf('%-11s %-3s%s\n', 'rat', '', sprintf('%9s', "PC" + pcs_used));
 for r = 1 : height(e_info)
     s = '';
     for a = 1 : numel(pcs_used)
-        if abs(z_sd(r,a)) > pc_nsd, m = '*'; else, m = ' '; end
+        if e_out(r,a), m = '*'; else, m = ' '; end
         s = [s sprintf('%8.2f%s', z_sd(r,a), m)]; %#ok<AGROW>
     end
     fprintf('%-11s %-3s%s\n', e_info.rat(r), cohort_names{e_info.cohort(r)}, s);
 end
-if strcmp(pc_source, 'expert+weekly')
-    zw = z_all(n_e+1:end, pcs_used);
-    fprintf('Weekly fits: %d/%d outside +/- %g SD on a PC used; max |score| %s SD\n', ...
-        sum(any(abs(zw) > pc_nsd, 2)), size(zw, 1), pc_nsd, mat2str(max(abs(zw), [], 1), 3));
+for q = 1 : n_pairs
+    [~, aq] = ismember(pairs(q,:), pcs_used);
+    in_q = ~any(e_out(:, aq), 2);
+    fprintf('%s: %d/%d expert rats inside the grid (%s)\n', strjoin("PC" + pairs(q,:), ' x '), nnz(in_q), n_e, ...
+        strjoin(compose('%s %d', string(cohort_names(:)), accumarray(e_info.cohort(in_q), 1, [numel(cohort_names) 1])), ', '));
 end
+% weekly fits (in the PCA or not), projected on the PCs used
+w_sc = ((fit_params(:, pc_param_idx) - pc.mu) ./ pc.sd) * pc_coeff;
+w_out = outGrid(w_sc(:, pcs_used));
+fprintf('Weekly fits: %d/%d outside the grid on a PC used; max |score| %s SD\n', ...
+    sum(any(w_out, 2)), size(w_sc, 1), mat2str(max(abs(w_sc(:, pcs_used) ./ sqrt(pc_latent(pcs_used))'), [], 1), 3));
 expert = struct('params', e_all, 'info', e_info, 'pc_score_sd', z_all(1:n_e, :), 'dirs', {expert_dirs});
 end
 

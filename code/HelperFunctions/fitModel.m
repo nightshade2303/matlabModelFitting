@@ -65,7 +65,27 @@ switch fitParamSet.crossval
         st = zeros(iters, n_params); % to store random starts
         iter_nlls = zeros(iters,1);
         iter_params = zeros(iters,n_params);
-        for i = 1 : iters
+
+        % optional checkpoint (fitParamSet.ckptFile): finished iterations are
+        % saved, and a rerun with the same data and settings continues after them
+        first_iter = 1;
+        use_ckpt = isfield(fitParamSet, 'ckptFile') && ~isempty(fitParamSet.ckptFile);
+        if use_ckpt
+            ckpt_key = {char(algo), param_bnds, iters, fitParamSet.optim, linear_env, choices, rewards};
+            if exist(fitParamSet.ckptFile, 'file') == 2
+                K = load(fitParamSet.ckptFile);
+                if isequaln(K.ckpt_key, ckpt_key)
+                    st = K.st; iter_nlls = K.iter_nlls; iter_params = K.iter_params;
+                    first_iter = K.i + 1;
+                    rng(K.rng_state); % same random numbers as an uninterrupted run
+                    disp(['Resuming after iter ' num2str(K.i) ' of ' num2str(iters)]);
+                else
+                    warning('%s is from different data or settings; starting over', fitParamSet.ckptFile);
+                end
+            end
+        end
+
+        for i = first_iter : iters
             if iters==1 && size(param_bnds,1)>4 
                 st(i,:) = param_bnds(5,:); % st params are provided by user
             else    
@@ -86,6 +106,13 @@ switch fitParamSet.crossval
             end
         
             iter_nlls(i) = calcNLL(iter_params(i,:), algo, choices, rewards, num_choices, linear_env);    
+
+            if use_ckpt
+                rng_state = rng;
+                tmp_file = [fitParamSet.ckptFile '.tmp.mat'];
+                save(tmp_file, 'ckpt_key', 'st', 'iter_nlls', 'iter_params', 'i', 'rng_state');
+                movefile(tmp_file, fitParamSet.ckptFile, 'f');
+            end
         end
         [fit_nll, best_iter] = min(iter_nlls);
         fit_pR2 = 1 - fit_nll/rnd_nll;

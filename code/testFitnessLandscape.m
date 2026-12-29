@@ -40,6 +40,9 @@ sim_seed   = 2;       % seed for the simulations (same for every set)
 %                                 clipped to the model bounds. Params are
 %                                 drawn uniformly in raw space (no transforms).
 bnds_source = 'quartiles';
+if ~isempty(getenv('LANDSCAPE_BNDS')) % set by rLandscape_submit.sh <env> <bounds>
+    bnds_source = getenv('LANDSCAPE_BNDS');
+end
 fit_dirs = {[fitroot '20261114_allblock_unstr_rats/20261115_B_Qdghl/'], ... % ub rats
             [fitroot '20261114_allblock_str_rats/20261115_B_Qdghl/']};      % sb rats (pooled with ub)
 cohort_names = {'ub', 'sb'};

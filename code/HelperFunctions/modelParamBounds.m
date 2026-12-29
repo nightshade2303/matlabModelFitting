@@ -4,7 +4,7 @@ function [algo, param_bnds, param_names, free_params] = modelParamBounds(modelNa
 %% param bounds (lb;ub)
 
 % General
-rnd_b = [1e-2;2e1]; % rnd_w
+rnd_b = [1e-2;1e2]; % rnd_w (ub was 2e1 for fits before 20261229)
 s_b = [0;8];  % sty_w
 sl_b = [1e-2;3]; % sty_l
 slr_b = [0;1]; % sty_lr change

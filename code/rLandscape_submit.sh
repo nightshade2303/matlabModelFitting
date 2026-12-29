@@ -11,11 +11,14 @@
 
 # Runs testFitnessLandscape.m with the settings at the top of that script.
 # Edit the settings there, then submit (from any directory):
-#   sbatch /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rLandscape_submit.sh [str|unstr]
+#   sbatch /mnt/pve/Homes/rishika/behavioralAnalysis/matlabModelFitting/code/rLandscape_submit.sh [str|unstr] [model|quartiles]
 # The optional argument overrides env in testFitnessLandscape.m, so both
 # environments can be submitted at once:
 #   sbatch -J fitLandscape_str   .../rLandscape_submit.sh str
 #   sbatch -J fitLandscape_unstr .../rLandscape_submit.sh unstr
+# The optional second argument overrides bnds_source in testFitnessLandscape.m
+# ('model' = full model bounds, 'quartiles' = range from the rats' fits):
+#   sbatch -J fitLandscape_str_model .../rLandscape_submit.sh str model
 # Results, figures and logs all go to output/sim/<yyyyMMdd>_landscape_<env>/,
 # logs in its Jobs/ subfolder.
 
@@ -46,6 +49,8 @@ if [ -z "$ENV" ]; then
     ENV=$(sed -n "s/^env *= *'\([A-Za-z]*\)'.*/\1/p" $CODE_DIR/testFitnessLandscape.m | head -1)
 fi
 export LANDSCAPE_ENV=$ENV
+# parameter bounds: second argument if given; empty = setting in testFitnessLandscape.m
+export LANDSCAPE_BNDS=${2:-}
 if [ -z "$ENV" ]; then
     # nowhere better to log this: the run folder name depends on env
     echo "Could not read env from testFitnessLandscape.m" > $SIM_DIR/${SLURM_JOB_NAME}_${SLURM_JOB_ID}_FAILED.err
